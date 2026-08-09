@@ -77,27 +77,27 @@ export interface UIStrings {
 /*  Données métier, par langue                                                 */
 /* -------------------------------------------------------------------------- */
 
-const PHONE = "+258 87 567 4644";
+const PHONE = "+258 84 382 9969";
 const EMAIL = "dalmittyismailabarry556@gmail.com";
 const NAME = "Groupe Dalmitty & Co";
 const MONOGRAM = "GD";
 
 const SOCIALS_FR: SocialLink[] = [
-  { label: "WhatsApp (Ismael Barry — PDG)", url: "https://wa.me/258875674644", type: "whatsapp" },
+  { label: "WhatsApp (Ismael Barry — PDG)", url: "https://wa.me/258843829969", type: "whatsapp" },
   { label: "Facebook", url: "https://www.facebook.com/share/1Q51MR12ni/", type: "facebook" },
   { label: "LinkedIn", url: "https://linkedin.com/in/dalmitty", type: "linkedin" },
   { label: "Instagram", url: "https://instagram.com/dalmitty", type: "website" },
   { label: "Site web", url: "https://groupe-dalmitty.com", type: "website" },
 ];
 const SOCIALS_EN: SocialLink[] = [
-  { label: "WhatsApp (Ismael Barry — CEO)", url: "https://wa.me/258875674644", type: "whatsapp" },
+  { label: "WhatsApp (Ismael Barry — CEO)", url: "https://wa.me/258843829969", type: "whatsapp" },
   { label: "Facebook", url: "https://www.facebook.com/share/1Q51MR12ni/", type: "facebook" },
   { label: "LinkedIn", url: "https://linkedin.com/in/dalmitty", type: "linkedin" },
   { label: "Instagram", url: "https://instagram.com/dalmitty", type: "website" },
   { label: "Website", url: "https://groupe-dalmitty.com", type: "website" },
 ];
 const SOCIALS_PT: SocialLink[] = [
-  { label: "WhatsApp (Ismael Barry — CEO)", url: "https://wa.me/258875674644", type: "whatsapp" },
+  { label: "WhatsApp (Ismael Barry — CEO)", url: "https://wa.me/258843829969", type: "whatsapp" },
   { label: "Facebook", url: "https://www.facebook.com/share/1Q51MR12ni/", type: "facebook" },
   { label: "LinkedIn", url: "https://linkedin.com/in/dalmitty", type: "linkedin" },
   { label: "Instagram", url: "https://instagram.com/dalmitty", type: "website" },

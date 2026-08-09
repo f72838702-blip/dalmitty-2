@@ -37,7 +37,7 @@ const profile: Profile = {
   bio: "Le Groupe Dalmitty & Co, dirigé par Ismael Barry, est une entreprise spécialisée dans le commerce de matériel électronique. Depuis notre siège de Maputo, au Mozambique, nous approvisionnons particuliers, revendeurs et entreprises partout en Afrique. Grâce à notre réseau de partenaires vérifiés en Chine et aux États-Unis, nous garantissons un sourcing fiable, des prix justes et une livraison maîtrisée — du premier contact à la réception finale.",
   location: "Siège : Maputo, Mozambique — Livraison partout en Afrique",
   email: "dalmittyismailabarry556@gmail.com",
-  phone: "+258 87 567 4644",
+  phone: "+258 84 382 9969",
   available: true,
 };
 
@@ -290,7 +290,7 @@ const faq: FaqItem[] = [
 const socials: SocialLink[] = [
   {
     label: "WhatsApp (Ismael Barry — PDG)",
-    url: "https://wa.me/258875674644",
+    url: "https://wa.me/258843829969",
     type: "whatsapp",
   },
   {
