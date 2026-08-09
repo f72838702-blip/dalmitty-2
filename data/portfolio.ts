@@ -3,7 +3,7 @@
  *
  * IMPORTANT : ce site est indépendant du projet « Dalmitty néobanque ». Ici,
  * « Dalmitty » désigne le Groupe Dalmitty & Co, entreprise de commerce de
- * matériel électronique dirigée par Ismael Barry (PDG), basée à Maputo
+ * matériel électronique dirigée par Ismael Barry (PDG), basée à Nampala
  * (Mozambique) et livrant partout en Afrique via des partenaires chinois et
  * américains.
  *
@@ -34,8 +34,8 @@ const profile: Profile = {
   role: "Commerce de matériel électronique",
   tagline:
     "Importation et distribution de matériel électronique, en gros et au détail — livré partout en Afrique via nos partenaires chinois et américains.",
-  bio: "Le Groupe Dalmitty & Co, dirigé par Ismael Barry, est une entreprise spécialisée dans le commerce de matériel électronique. Depuis notre siège de Maputo, au Mozambique, nous approvisionnons particuliers, revendeurs et entreprises partout en Afrique. Grâce à notre réseau de partenaires vérifiés en Chine et aux États-Unis, nous garantissons un sourcing fiable, des prix justes et une livraison maîtrisée — du premier contact à la réception finale.",
-  location: "Siège : Maputo, Mozambique — Livraison partout en Afrique",
+  bio: "Le Groupe Dalmitty & Co, dirigé par Ismael Barry, est une entreprise spécialisée dans le commerce de matériel électronique. Depuis notre siège de Nampala, au Mozambique, nous approvisionnons particuliers, revendeurs et entreprises partout en Afrique. Grâce à notre réseau de partenaires vérifiés en Chine et aux États-Unis, nous garantissons un sourcing fiable, des prix justes et une livraison maîtrisée — du premier contact à la réception finale.",
+  location: "Siège : Mercado central, Nampala, Mozambique — Livraison partout en Afrique",
   email: "dalmittyismailabarry556@gmail.com",
   phone: "+258 84 382 9969",
   available: true,
@@ -170,7 +170,7 @@ const why: WhyItem[] = [
     icon: "Truck",
     title: "Livraison partout en Afrique",
     description:
-      "Depuis Maputo, nous expédions dans toute l'Afrique via nos partenaires logistiques, avec un suivi complet.",
+      "Depuis Nampala, nous expédions dans toute l'Afrique via nos partenaires logistiques, avec un suivi complet.",
   },
 ];
 
@@ -217,9 +217,9 @@ const testimonials: Testimonial[] = [
   {
     id: "t1",
     quote:
-      "J'ai commandé 50 smartphones pour ma boutique. Livrés en 5 jours depuis Maputo, qualité au rendez-vous. Service vraiment pro.",
+      "J'ai commandé 50 smartphones pour ma boutique. Livrés en 5 jours depuis Nampala, qualité au rendez-vous. Service vraiment pro.",
     author: "Amina C.",
-    role: "Revendeuse — Maputo, Mozambique",
+    role: "Revendeuse — Nampala, Mozambique",
     initials: "AC",
   },
   {
@@ -249,7 +249,7 @@ const faq: FaqItem[] = [
     id: "q1",
     question: "Quels sont les délais de livraison ?",
     answer:
-      "Produit en stock à Maputo : 24 à 72 h. Produit sourcé via nos partenaires chinois ou américains : 2 à 4 semaines. Un délai précis est indiqué sur chaque devis, selon votre pays de destination en Afrique.",
+      "Produit en stock à Nampala : 24 à 72 h. Produit sourcé via nos partenaires chinois ou américains : 2 à 4 semaines. Un délai précis est indiqué sur chaque devis, selon votre pays de destination en Afrique.",
   },
   {
     id: "q2",
