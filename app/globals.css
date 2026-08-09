@@ -1,0 +1,269 @@
+@import "tailwindcss";
+
+/* -------------------------------------------------------------------------- */
+/*  Dark mode piloté par classe + préférence système                            */
+/* -------------------------------------------------------------------------- */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-background: #ffffff;
+  --color-foreground: #171717;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #020617; /* slate-950 */
+  --foreground: #f1f5f9; /* slate-100 */
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+  }
+
+  /* Accessibilité : focus visible cohérent (accent or commerce). */
+  :focus-visible {
+    outline: 2px solid #f59e0b; /* amber-500 */
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* ------------------------------------------------------------------ */
+  /*  Liquid Glass : verre dépoli translucide (langage Liquid Glass)    */
+  /* ------------------------------------------------------------------ */
+
+  .glass {
+    position: relative;
+    background-color: rgb(255 255 255 / 0.62);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgb(255 255 255 / 0.35);
+    box-shadow:
+      0 1px 0 0 rgb(255 255 255 / 0.6) inset,
+      0 12px 40px -16px rgb(15 23 42 / 0.25);
+  }
+
+  /* Highlight spéculaire en haut du verre (reflet "liquid glass"). */
+  .glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      rgb(255 255 255 / 0.6),
+      rgb(255 255 255 / 0) 40%,
+      rgb(255 255 255 / 0) 60%,
+      rgb(255 255 255 / 0.18)
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Variante plus opaque pour les surfaces qui doivent rester lisibles. */
+  .glass-strong {
+    background-color: rgb(255 255 255 / 0.8);
+    backdrop-filter: blur(24px) saturate(200%);
+    -webkit-backdrop-filter: blur(24px) saturate(200%);
+  }
+
+  /* Cartes glass (translucidité moyenne, arrondi généreux). */
+  .glass-card {
+    border-radius: 1.25rem;
+  }
+
+  /* Variante « or » : bordure dorée subtile + reflet chaud (commerce premium). */
+  .glass-gold {
+    border-color: rgb(245 158 11 / 0.45);
+    box-shadow:
+      0 1px 0 0 rgb(255 255 255 / 0.6) inset,
+      0 0 0 1px rgb(245 158 11 / 0.12),
+      0 16px 48px -20px rgb(180 83 9 / 0.35);
+  }
+
+  /* Pastille glass (badge flottant, pill). */
+  .glass-pill {
+    border-radius: 9999px;
+  }
+
+  .dark .glass-gold {
+    border-color: rgb(245 158 11 / 0.4);
+    box-shadow:
+      0 1px 0 0 rgb(255 255 255 / 0.08) inset,
+      0 0 0 1px rgb(245 158 11 / 0.18),
+      0 16px 48px -20px rgb(245 158 11 / 0.25);
+  }
+}
+
+@layer components {
+  .dark .glass {
+    background-color: rgb(255 255 255 / 0.06);
+    border-color: rgb(255 255 255 / 0.1);
+    box-shadow:
+      0 1px 0 0 rgb(255 255 255 / 0.08) inset,
+      0 12px 40px -16px rgb(0 0 0 / 0.6);
+  }
+
+  .dark .glass::before {
+    background: linear-gradient(
+      135deg,
+      rgb(255 255 255 / 0.2),
+      rgb(255 255 255 / 0) 40%,
+      rgb(255 255 255 / 0) 60%,
+      rgb(255 255 255 / 0.07)
+    );
+  }
+
+  .dark .glass-strong {
+    background-color: rgb(255 255 255 / 0.1);
+  }
+}
+
+@layer components {
+  /* ------------------------------------------------------------------ */
+  /*  Texte dégradé or (titres & accents commerce)                       */
+  /* ------------------------------------------------------------------ */
+
+  .text-gradient-gold {
+    background-image: linear-gradient(100deg, #fbbf24 0%, #f59e0b 45%, #b45309 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: gold-pan 6s ease infinite;
+  }
+
+  @keyframes gold-pan {
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  Bande CTA dégradée commerce (navy -> or -> emerald)                */
+  /* ------------------------------------------------------------------ */
+
+  .cta-band {
+    background-image: linear-gradient(120deg, #0b1220 0%, #1f2937 35%, #92400e 70%, #047857 100%);
+    background-size: 200% 200%;
+    animation: cta-pan 12s ease infinite;
+  }
+
+  @keyframes cta-pan {
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  /* Voile d'obscurcissement du Hero pour la lisibilité du texte. */
+  .hero-overlay {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgb(2 6 23 / 0) 0%, rgb(2 6 23 / 0.35) 60%, rgb(2 6 23 / 0.7) 100%),
+      linear-gradient(to top, rgb(2 6 23 / 0.55) 0%, rgb(2 6 23 / 0) 45%);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  Liquid Metal : texte monogramme métal liquide (fallback Liquid    */
+  /*  Logo avant génération de l'asset MP4).                            */
+  /* ------------------------------------------------------------------ */
+
+  .liquid-metal {
+    background-image: linear-gradient(
+      100deg,
+      #c9d1d9 0%,
+      #ffffff 18%,
+      #fcd34d 38%,
+      #f59e0b 52%,
+      #9aa3b1 66%,
+      #fde68a 82%,
+      #c9d1d9 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: liquid-shimmer 4s linear infinite;
+    filter: drop-shadow(0 4px 18px rgb(245 158 11 / 0.35));
+  }
+
+  @keyframes liquid-shimmer {
+    to {
+      background-position: 200% center;
+    }
+  }
+
+  /* Fallback animé du gradient du Hero (quand WebGL désactivé). */
+  .animate-gradient-fallback {
+    animation: gradient-pan 8s ease infinite;
+  }
+
+  @keyframes gradient-pan {
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  /* Apparition douce (fade-up) au montage — au-dessus de la ligne de flottaison. */
+  .reveal-up {
+    animation: reveal-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes reveal-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
