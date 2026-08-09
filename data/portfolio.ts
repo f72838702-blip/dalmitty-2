@@ -293,6 +293,11 @@ const socials: SocialLink[] = [
     url: "https://wa.me/258875674644",
     type: "whatsapp",
   },
+  {
+    label: "Facebook",
+    url: "https://www.facebook.com/share/1Q51MR12ni/",
+    type: "facebook",
+  },
   { label: "LinkedIn", url: "https://linkedin.com/in/dalmitty", type: "linkedin" },
   { label: "Instagram", url: "https://instagram.com/dalmitty", type: "website" },
   { label: "Site web", url: "https://groupe-dalmitty.com", type: "website" },

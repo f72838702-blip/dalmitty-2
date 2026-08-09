@@ -136,7 +136,7 @@ export interface FaqItem {
 export interface SocialLink {
   label: string;
   url: string;
-  type: "github" | "linkedin" | "twitter" | "email" | "website" | "whatsapp" | "other";
+  type: "github" | "linkedin" | "twitter" | "facebook" | "email" | "website" | "whatsapp" | "other";
 }
 
 /* -------------------------------------------------------------------------- */
