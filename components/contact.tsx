@@ -3,7 +3,7 @@
 import * as React from "react";
 import { Send, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 
-import { profile } from "@/data/portfolio";
+import { useLocale } from "@/lib/i18n";
 import type { ContactPayload, ContactResponse } from "@/types";
 
 /* -------------------------------------------------------------------------- */
@@ -30,21 +30,24 @@ const INITIAL_FORM: FormState = {
 };
 
 /** Validation légère côté client (le serveur reste source de vérité). */
-function validate(values: FormState): Partial<Record<keyof FormState, string>> {
+function validate(
+  values: FormState,
+  e: { name: string; email: string; message: string }
+): Partial<Record<keyof FormState, string>> {
   const errors: Partial<Record<keyof FormState, string>> = {};
 
   if (values.name.trim().length < 2) {
-    errors.name = "Veuillez saisir au moins 2 caractères.";
+    errors.name = e.name;
   }
 
   // Regex RFC 5322 simplifiée, suffisante pour un pré-filtre client.
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!emailRegex.test(values.email)) {
-    errors.email = "Adresse e-mail invalide.";
+    errors.email = e.email;
   }
 
   if (values.message.trim().length < 10) {
-    errors.message = "Votre message doit contenir au moins 10 caractères.";
+    errors.message = e.message;
   }
 
   return errors;
@@ -91,6 +94,10 @@ const inputClasses =
 /* -------------------------------------------------------------------------- */
 
 export function Contact() {
+  const { site, ui } = useLocale();
+  const { profile } = site;
+  const f = ui.form;
+
   const [form, setForm] = React.useState<FormState>(INITIAL_FORM);
   const [status, setStatus] = React.useState<Status>("idle");
   const [errors, setErrors] = React.useState<Partial<Record<keyof FormState, string>>>({});
@@ -118,7 +125,7 @@ export function Contact() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    const clientErrors = validate(form);
+    const clientErrors = validate(form, f.errors);
     if (Object.keys(clientErrors).length > 0) {
       setErrors(clientErrors);
       return;
@@ -148,18 +155,18 @@ export function Contact() {
 
       if (!res.ok || !data.success) {
         setStatus("error");
-        setFeedback(data.message ?? "Une erreur est survenue. Réessayez.");
+        setFeedback(data.message ?? f.fallbackError);
         // Erreurs champ par champ renvoyées par le serveur.
         if (data.errors) setErrors(data.errors);
         return;
       }
 
       setStatus("success");
-      setFeedback(data.message ?? "Message envoyé avec succès.");
+      setFeedback(data.message ?? f.fallbackSuccess);
       setForm(INITIAL_FORM);
     } catch {
       setStatus("error");
-      setFeedback("Impossible d'envoyer le message. Vérifiez votre connexion.");
+      setFeedback(f.fallbackError);
     }
   };
 
@@ -174,11 +181,10 @@ export function Contact() {
           id="contact-title"
           className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl"
         >
-          Demande de devis
+          {ui.contact.title}
         </h2>
         <p className="mx-auto mt-3 max-w-xl text-slate-600 dark:text-slate-400">
-          Une commande, un devis ou un renseignement ? Écrivez-moi, je réponds
-          sous 24&nbsp;h.
+          {ui.contact.subtitle}
         </p>
 
         {/* Accès direct au PDG sur WhatsApp */}
@@ -197,7 +203,7 @@ export function Contact() {
             >
               <path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.824 11.824 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.82 9.82 0 0 0 1.623 5.319l-.999 3.648 3.74-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.247-.694.247-1.289.173-1.413z" />
             </svg>
-            Contacter directement le PDG sur WhatsApp
+            {ui.contact.whatsapp}
           </a>
         )}
       </div>
@@ -229,7 +235,7 @@ export function Contact() {
         className="glass glass-card space-y-5 p-6 sm:p-8"
       >
         <div className="grid gap-5 sm:grid-cols-2">
-          <Field id="name" label="Nom" value={form.name} error={errors.name} required>
+          <Field id="name" label={f.name} value={form.name} error={errors.name} required>
             <input
               id="name"
               name="name"
@@ -238,14 +244,14 @@ export function Contact() {
               value={form.name}
               onChange={handleChange}
               disabled={isLoading}
-              placeholder="Votre nom"
+              placeholder={f.namePlaceholder}
               required
               className={inputClasses}
               aria-invalid={Boolean(errors.name)}
             />
           </Field>
 
-          <Field id="email" label="E-mail" value={form.email} error={errors.email} required>
+          <Field id="email" label={f.email} value={form.email} error={errors.email} required>
             <input
               id="email"
               name="email"
@@ -254,7 +260,7 @@ export function Contact() {
               value={form.email}
               onChange={handleChange}
               disabled={isLoading}
-              placeholder="vous@exemple.com"
+              placeholder={f.emailPlaceholder}
               required
               className={inputClasses}
               aria-invalid={Boolean(errors.email)}
@@ -262,7 +268,7 @@ export function Contact() {
           </Field>
         </div>
 
-        <Field id="subject" label="Sujet (optionnel)" value={form.subject} error={errors.subject}>
+        <Field id="subject" label={f.subject} value={form.subject} error={errors.subject}>
           <input
             id="subject"
             name="subject"
@@ -270,14 +276,14 @@ export function Contact() {
             value={form.subject}
             onChange={handleChange}
             disabled={isLoading}
-            placeholder="Objet de votre message"
+            placeholder={f.subjectPlaceholder}
             className={inputClasses}
           />
         </Field>
 
         <Field
           id="message"
-          label="Message"
+          label={f.message}
           value={form.message}
           error={errors.message}
           required
@@ -289,7 +295,7 @@ export function Contact() {
             value={form.message}
             onChange={handleChange}
             disabled={isLoading}
-            placeholder="Décrivez votre projet ou votre demande..."
+            placeholder={f.messagePlaceholder}
             required
             className={`${inputClasses} resize-y`}
             aria-invalid={Boolean(errors.message)}
@@ -307,7 +313,7 @@ export function Contact() {
           autoComplete="off"
           aria-hidden="true"
           className="absolute left-[-9999px] h-0 w-0 opacity-0"
-          aria-label="Champ anti-spam, laissez vide"
+          aria-label={f.honeypotAria}
         />
 
         <button
@@ -318,12 +324,12 @@ export function Contact() {
           {isLoading ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-              Envoi en cours...
+              {f.sending}
             </>
           ) : (
             <>
               <Send className="h-4 w-4" aria-hidden="true" />
-              Envoyer ma demande
+              {f.submit}
             </>
           )}
         </button>

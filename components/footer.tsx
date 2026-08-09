@@ -1,7 +1,9 @@
+"use client";
+
 import * as React from "react";
 import { Globe, Mail, ExternalLink, type LucideIcon } from "lucide-react";
 
-import { profile, socials } from "@/data/portfolio";
+import { useLocale } from "@/lib/i18n";
 import type { SocialLink } from "@/types";
 
 /* -------------------------------------------------------------------------- */
@@ -84,7 +86,9 @@ function SocialItem({ social }: { social: SocialLink }) {
 /* -------------------------------------------------------------------------- */
 
 export function Footer() {
-  // Année calculée côté rendu serveur (pas de Date.now() bloqué côté client).
+  const { site, ui } = useLocale();
+  const { profile, socials } = site;
+  // Année calculée côté rendu (pas de Date.now() bloqué côté client).
   const year = new Date().getFullYear();
 
   return (
@@ -102,7 +106,7 @@ export function Footer() {
           </div>
 
           {/* Réseaux sociaux */}
-          <nav aria-label="Réseaux sociaux">
+          <nav aria-label={ui.footer.socialsAria}>
             <ul className="flex items-center gap-1">
               {socials.map((social) => (
                 <li key={social.label}>
@@ -116,7 +120,7 @@ export function Footer() {
         {/* Mention de copyright */}
         <div className="mt-8 border-t border-slate-100 pt-6 text-center dark:border-slate-800">
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            &copy; {year} {profile.name}. Tous droits réservés.
+            &copy; {year} {profile.name}. {ui.footer.rights}
           </p>
         </div>
       </div>

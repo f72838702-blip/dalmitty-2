@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import { profile } from "@/data/portfolio";
+import { useLocale } from "@/lib/i18n";
 
 /**
  * Bouton flottant WhatsApp — accès direct au PDG (Ismael Barry).
@@ -24,6 +24,8 @@ function WhatsappGlyph(props: React.SVGProps<SVGSVGElement>) {
 }
 
 export function WhatsappFab() {
+  const { site, ui } = useLocale();
+  const { profile } = site;
   const [reduced, setReduced] = React.useState(false);
 
   React.useEffect(() => {
@@ -44,10 +46,10 @@ export function WhatsappFab() {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Contacter le PDG sur WhatsApp"
+      aria-label={ui.whatsapp.aria}
       className="fixed bottom-5 right-5 z-50 inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-emerald-900/30 transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-emerald-500/60"
     >
-      <span className="sr-only">WhatsApp</span>
+      <span className="sr-only">{ui.whatsapp.sr}</span>
       <WhatsappGlyph className="h-7 w-7" />
       {!reduced && (
         <span

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 
 import { profile } from "@/data/portfolio";
+import { LocaleProvider } from "@/lib/i18n";
 import { WhatsappFab } from "@/components/whatsapp-fab";
 import "./globals.css";
 
@@ -35,8 +36,10 @@ export default function RootLayout({
             __html: `(function(){try{var t=localStorage.getItem('theme');var m=window.matchMedia('(prefers-color-scheme: dark)').matches;if(t==='dark'||(!t&&m)){document.documentElement.classList.add('dark')}}catch(e){}})()`,
           }}
         />
-        {children}
-        <WhatsappFab />
+        <LocaleProvider>
+          {children}
+          <WhatsappFab />
+        </LocaleProvider>
       </body>
     </html>
   );
