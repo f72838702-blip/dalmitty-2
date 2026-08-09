@@ -36,7 +36,7 @@ const profile: Profile = {
     "Importation et distribution de matériel électronique, en gros et au détail — livré partout en Afrique via nos partenaires chinois et américains.",
   bio: "Le Groupe Dalmitty & Co, dirigé par Ismael Barry, est une entreprise spécialisée dans le commerce de matériel électronique. Depuis notre siège de Maputo, au Mozambique, nous approvisionnons particuliers, revendeurs et entreprises partout en Afrique. Grâce à notre réseau de partenaires vérifiés en Chine et aux États-Unis, nous garantissons un sourcing fiable, des prix justes et une livraison maîtrisée — du premier contact à la réception finale.",
   location: "Siège : Maputo, Mozambique — Livraison partout en Afrique",
-  email: "contact@groupe-dalmitty.com",
+  email: "dalmittyismailabarry556@gmail.com",
   phone: "+258 87 567 4644",
   available: true,
 };

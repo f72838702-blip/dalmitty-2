@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 
 import type { ContactPayload, ContactResponse } from "@/types";
 import { sendContactEmail } from "@/lib/email";
+import { profile } from "@/data/portfolio";
 
 /* -------------------------------------------------------------------------- */
 /*  Configuration & sécurité                                                    */
@@ -177,7 +178,7 @@ export async function POST(req: Request): Promise<NextResponse> {
     `[contact] Nouveau message de ${escapeHtml(clean.name)} <${escapeHtml(clean.email)}> — sujet: "${escapeHtml(clean.subject ?? "(aucun)")}"`
   );
 
-  const to = process.env.CONTACT_EMAIL;
+  const to = process.env.CONTACT_EMAIL ?? profile.email;
   const from = process.env.RESEND_FROM ?? "Portfolio <onboarding@resend.dev>";
 
   if (!to) {
