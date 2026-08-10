@@ -47,7 +47,7 @@ export function WhatsappFab() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={ui.whatsapp.aria}
-      className="fixed bottom-5 right-5 z-50 inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-emerald-900/30 transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-emerald-500/60"
+      className="fixed right-[calc(1.25rem+env(safe-area-inset-right))] bottom-[calc(1.25rem+env(safe-area-inset-bottom))] z-50 inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-emerald-900/30 transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-emerald-500/60"
     >
       <span className="sr-only">{ui.whatsapp.sr}</span>
       <WhatsappGlyph className="h-7 w-7" />

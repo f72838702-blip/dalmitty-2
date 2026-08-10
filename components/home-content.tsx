@@ -123,7 +123,7 @@ export function HomeContent() {
           <HeroGradient />
           <div className="hero-overlay absolute inset-0 -z-10" aria-hidden="true" />
 
-          <div className="reveal-up relative z-10 mx-auto w-full max-w-6xl px-4 py-28 sm:px-6 lg:px-8 lg:py-32">
+          <div className="reveal-up relative z-10 mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8 lg:py-32">
             <div className="mx-auto max-w-3xl text-center">
               {profile.available && (
                 <span className="glass glass-pill mb-7 inline-flex items-center gap-2 px-4 py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200">
@@ -220,7 +220,7 @@ export function HomeContent() {
           className="border-y border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950"
         >
           <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
-            <dl className="grid grid-cols-2 gap-6 sm:grid-cols-4">
+            <dl className="grid grid-cols-2 gap-4 sm:gap-6 sm:grid-cols-4">
               {stats.map((stat) => (
                 <div key={stat.id} className="text-center">
                   <dt className="sr-only">{stat.label}</dt>
@@ -240,7 +240,7 @@ export function HomeContent() {
         </section>
 
         {/* À PROPOS */}
-        <section className="mx-auto max-w-3xl scroll-mt-24 px-4 py-20 sm:px-6 lg:px-8">
+        <section className="mx-auto max-w-3xl scroll-mt-24 px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
           <SectionHeading eyebrow={ui.about.eyebrow} title={ui.about.title} />
           <div className="glass glass-card glass-gold p-6 text-base leading-relaxed text-slate-700 dark:text-slate-300 sm:p-8">
             <p>{profile.bio}</p>
@@ -257,7 +257,7 @@ export function HomeContent() {
         <section
           id="produits"
           aria-labelledby="produits-title"
-          className="mx-auto max-w-6xl scroll-mt-24 px-4 py-20 sm:px-6 lg:px-8"
+          className="mx-auto max-w-6xl scroll-mt-24 px-4 py-14 sm:px-6 sm:py-20 lg:px-8"
         >
           <SectionHeading
             id="produits-title"
@@ -265,7 +265,7 @@ export function HomeContent() {
             title={ui.products.title}
             subtitle={ui.products.subtitle}
           />
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {products.map((product, i) => {
               const Icon = PRODUCT_ICONS[product.icon] ?? Package;
               const featured = i === 0;
@@ -310,13 +310,13 @@ export function HomeContent() {
           aria-labelledby="atouts-title"
           className="border-y border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950"
         >
-          <div className="mx-auto max-w-6xl scroll-mt-24 px-4 py-20 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-6xl scroll-mt-24 px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
             <SectionHeading
               id="atouts-title"
               eyebrow={ui.why.eyebrow}
               title={ui.why.title}
             />
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {why.map((item) => {
                 const Icon = WHY_ICONS[item.icon] ?? Check;
                 return (
@@ -341,7 +341,7 @@ export function HomeContent() {
         <section
           id="process"
           aria-labelledby="process-title"
-          className="mx-auto max-w-6xl scroll-mt-24 px-4 py-20 sm:px-6 lg:px-8"
+          className="mx-auto max-w-6xl scroll-mt-24 px-4 py-14 sm:px-6 sm:py-20 lg:px-8"
         >
           <SectionHeading
             id="process-title"
@@ -349,7 +349,7 @@ export function HomeContent() {
             title={ui.process.title}
             subtitle={ui.process.subtitle}
           />
-          <ol className="relative grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="relative grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4">
             <div
               className="absolute left-0 right-0 top-9 hidden h-px bg-gradient-to-r from-amber-600/0 via-amber-600/40 to-amber-600/0 lg:block"
               aria-hidden="true"
@@ -376,13 +376,13 @@ export function HomeContent() {
           aria-labelledby="temoignages-title"
           className="border-y border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950"
         >
-          <div className="mx-auto max-w-6xl scroll-mt-24 px-4 py-20 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-6xl scroll-mt-24 px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
             <SectionHeading
               id="temoignages-title"
               eyebrow={ui.testimonials.eyebrow}
               title={ui.testimonials.title}
             />
-            <div className="grid gap-6 md:grid-cols-3">
+            <div className="grid gap-4 sm:gap-6 sm:grid-cols-2 md:grid-cols-3">
               {testimonials.map((t) => (
                 <figure
                   key={t.id}
@@ -430,7 +430,7 @@ export function HomeContent() {
         <section
           id="faq"
           aria-labelledby="faq-title"
-          className="mx-auto max-w-3xl scroll-mt-24 px-4 py-20 sm:px-6 lg:px-8"
+          className="mx-auto max-w-3xl scroll-mt-24 px-4 py-14 sm:px-6 sm:py-20 lg:px-8"
         >
           <SectionHeading
             id="faq-title"
@@ -459,7 +459,7 @@ export function HomeContent() {
         </section>
 
         {/* BANDE CTA */}
-        <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+        <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
           <div className="cta-band relative overflow-hidden rounded-3xl px-6 py-14 text-center sm:px-12 sm:py-16">
             <div className="relative z-10 mx-auto max-w-2xl">
               <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">

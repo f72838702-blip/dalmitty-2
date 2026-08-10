@@ -173,7 +173,7 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="mx-auto max-w-3xl scroll-mt-24 px-4 py-20 sm:px-6 lg:px-8"
+      className="mx-auto max-w-3xl scroll-mt-24 px-4 py-14 sm:px-6 sm:py-20 lg:px-8"
       aria-labelledby="contact-title"
     >
       <div className="mb-10 text-center">
