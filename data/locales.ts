@@ -1,5 +1,5 @@
 /**
- * Contenu traduit du site vitrine du Groupe Dalmitty & Co (FR / EN / PT).
+ * Contenu traduit du site vitrine de Dalmitty Market Solution (FR / EN / PT).
  *
  * Toute la donnée « métier » (identité, produits, atouts, témoignages, FAQ…)
  * et toutes les chaînes UI vivent ici, par langue. Les composants consomment
@@ -77,28 +77,28 @@ export interface UIStrings {
 /*  Données métier, par langue                                                 */
 /* -------------------------------------------------------------------------- */
 
-const PHONE = "+258 84 382 9969";
+const PHONE = "+224 622414237";
 const EMAIL = "dalmittyismailabarry556@gmail.com";
-const NAME = "Groupe Dalmitty & Co";
-const MONOGRAM = "GD";
+const NAME = "Dalmitty Market Solution";
+const MONOGRAM = "DM";
 
 const SOCIALS_FR: SocialLink[] = [
-  { label: "WhatsApp (Ismael Barry — PDG)", url: "https://wa.me/258843829969", type: "whatsapp" },
-  { label: "Facebook", url: "https://www.facebook.com/share/1Q51MR12ni/", type: "facebook" },
+  { label: "WhatsApp (Ismael Barry — PDG)", url: "https://wa.me/224622414237", type: "whatsapp" },
+  { label: "Facebook", url: "https://www.facebook.com/share/19SKGbJJUT/", type: "facebook" },
   { label: "LinkedIn", url: "https://linkedin.com/in/dalmitty", type: "linkedin" },
   { label: "Instagram", url: "https://instagram.com/dalmitty", type: "website" },
   { label: "Site web", url: "https://groupe-dalmitty.com", type: "website" },
 ];
 const SOCIALS_EN: SocialLink[] = [
-  { label: "WhatsApp (Ismael Barry — CEO)", url: "https://wa.me/258843829969", type: "whatsapp" },
-  { label: "Facebook", url: "https://www.facebook.com/share/1Q51MR12ni/", type: "facebook" },
+  { label: "WhatsApp (Ismael Barry — CEO)", url: "https://wa.me/224622414237", type: "whatsapp" },
+  { label: "Facebook", url: "https://www.facebook.com/share/19SKGbJJUT/", type: "facebook" },
   { label: "LinkedIn", url: "https://linkedin.com/in/dalmitty", type: "linkedin" },
   { label: "Instagram", url: "https://instagram.com/dalmitty", type: "website" },
   { label: "Website", url: "https://groupe-dalmitty.com", type: "website" },
 ];
 const SOCIALS_PT: SocialLink[] = [
-  { label: "WhatsApp (Ismael Barry — CEO)", url: "https://wa.me/258843829969", type: "whatsapp" },
-  { label: "Facebook", url: "https://www.facebook.com/share/1Q51MR12ni/", type: "facebook" },
+  { label: "WhatsApp (Ismael Barry — CEO)", url: "https://wa.me/224622414237", type: "whatsapp" },
+  { label: "Facebook", url: "https://www.facebook.com/share/19SKGbJJUT/", type: "facebook" },
   { label: "LinkedIn", url: "https://linkedin.com/in/dalmitty", type: "linkedin" },
   { label: "Instagram", url: "https://instagram.com/dalmitty", type: "website" },
   { label: "Website", url: "https://groupe-dalmitty.com", type: "website" },
@@ -114,8 +114,8 @@ const SITE_FR: SiteData = {
     role: "Commerce de matériel électronique",
     tagline:
       "Importation et distribution de matériel électronique, en gros et au détail — livré partout en Afrique via nos partenaires chinois et américains.",
-    bio: "Le Groupe Dalmitty & Co, dirigé par Ismael Barry, est une entreprise spécialisée dans le commerce de matériel électronique. Depuis notre siège de Nampala, au Mozambique, nous approvisionnons particuliers, revendeurs et entreprises partout en Afrique. Grâce à notre réseau de partenaires vérifiés en Chine et aux États-Unis, nous garantissons un sourcing fiable, des prix justes et une livraison maîtrisée — du premier contact à la réception finale.",
-    location: "Siège : Mercado central, Nampala, Mozambique — Livraison partout en Afrique",
+    bio: "Dalmitty Market Solution, dirigée par Ismael Barry, est une entreprise spécialisée dans le commerce de matériel électronique. Depuis notre siège de Conakry, en Guinée, nous approvisionnons particuliers, revendeurs et entreprises partout en Afrique. Grâce à notre réseau de partenaires vérifiés en Chine et aux États-Unis, nous garantissons un sourcing fiable, des prix justes et une livraison maîtrisée — du premier contact à la réception finale.",
+    location: "Siège : Conakry (Kenien Centre Laye Kebe) — Livraison partout en Afrique",
     email: EMAIL,
     phone: PHONE,
     available: true,
@@ -147,7 +147,7 @@ const SITE_FR: SiteData = {
     { id: "prix", icon: "BadgePercent", title: "Prix justes & transparents", description: "Des tarifs négociés au plus près de la source, sans frais cachés : vous savez exactement ce que vous payez." },
     { id: "delais", icon: "Timer", title: "Délais tenus", description: "Un suivi rigoureux de chaque commande, du fournisseur à la livraison, pour respecter les engagements annoncés." },
     { id: "partenaires", icon: "ShieldCheck", title: "Partenaires chinois & américains vérifiés", description: "Un réseau de fournisseurs sérieux en Chine et aux États-Unis, audités régulièrement, pour limiter les risques." },
-    { id: "afrique", icon: "Truck", title: "Livraison partout en Afrique", description: "Depuis Nampala, nous expédions dans toute l'Afrique via nos partenaires logistiques, avec un suivi complet." },
+    { id: "afrique", icon: "Truck", title: "Livraison partout en Afrique", description: "Depuis Conakry, nous expédions dans toute l'Afrique via nos partenaires logistiques, avec un suivi complet." },
   ],
   steps: [
     { id: "brief", step: "01", title: "Brief & besoin", description: "On échange sur vos besoins en matériel, les quantités, votre budget et vos délais souhaités." },
@@ -156,17 +156,17 @@ const SITE_FR: SiteData = {
     { id: "livraison", step: "04", title: "Livraison en Afrique & après-vente", description: "Réception, livraison finale partout en Afrique et accompagnement pour toute question ou réclamation." },
   ],
   testimonials: [
-    { id: "t1", quote: "J'ai commandé 50 smartphones pour ma boutique. Livrés en 5 jours depuis Nampala, qualité au rendez-vous. Service vraiment pro.", author: "Amina C.", role: "Revendeuse — Nampala, Mozambique", initials: "AC" },
+    { id: "t1", quote: "J'ai commandé 50 smartphones pour ma boutique. Livrés en 5 jours depuis Conakry, qualité au rendez-vous. Service vraiment pro.", author: "Amina C.", role: "Revendeuse — Conakry, Guinée", initials: "AC" },
     { id: "t2", quote: "Sourcing de composants via leurs partenaires chinois : prix imbattables et délais respectés. Un partenaire fiable pour mon activité d'import.", author: "Yao K.", role: "Importateur — Abidjan, Côte d'Ivoire", initials: "YK" },
     { id: "t3", quote: "TV et postes multimédia pour mon hôtel, expédiés depuis les États-Unis. Le PDG m'a suivi personnellement du début à la fin. Ultra-pro.", author: "Chidi O.", role: "Gérant hôtelier — Lagos, Nigeria", initials: "CO" },
   ],
   faq: [
-    { id: "q1", question: "Quels sont les délais de livraison ?", answer: "Produit en stock à Nampala : 24 à 72 h. Produit sourcé via nos partenaires chinois ou américains : 2 à 4 semaines. Un délai précis est indiqué sur chaque devis, selon votre pays de destination en Afrique." },
-    { id: "q2", question: "Livrez-vous en dehors du Mozambique ?", answer: "Oui. Nous livrons partout en Afrique via nos partenaires logistiques. Les frais de transport sont calculés selon la destination et inclus dans le devis." },
+    { id: "q1", question: "Quels sont les délais de livraison ?", answer: "Produit en stock à Conakry : 24 à 72 h. Produit sourcé via nos partenaires chinois ou américains : 2 à 4 semaines. Un délai précis est indiqué sur chaque devis, selon votre pays de destination en Afrique." },
+    { id: "q2", question: "Livrez-vous en dehors de la Guinée ?", answer: "Oui. Nous livrons partout en Afrique via nos partenaires logistiques. Les frais de transport sont calculés selon la destination et inclus dans le devis." },
     { id: "q3", question: "Acceptez-vous les commandes en gros ?", answer: "Oui. La distribution de gros est au cœur de notre activité, avec des tarifs dégressifs selon les quantités et un approvisionnement régulier en matériel électronique." },
     { id: "q4", question: "Quels modes de paiement acceptez-vous ?", answer: "Espèces, virement bancaire, mobile money et Wave. Pour les commandes sur-mesure, un acompte est demandé à la commande." },
     { id: "q5", question: "Que se passe-t-il si un produit est défectueux ?", answer: "Un contrôle qualité est effectué avant expédition. En cas de défaut constaté à la réception, un échange ou un remboursement est organisé selon les conditions du devis et la garantie du produit." },
-    { id: "q6", question: "Puis-je contacter directement le PDG ?", answer: "Oui. Vous pouvez joindre directement Ismael Barry, PDG, sur WhatsApp au +258 87 567 4644 pour toute demande ou commande." },
+    { id: "q6", question: "Puis-je contacter directement le PDG ?", answer: "Oui. Vous pouvez joindre directement Ismael Barry, PDG, sur WhatsApp au +224 622414237 pour toute demande ou commande." },
   ],
   socials: SOCIALS_FR,
 };
@@ -183,7 +183,7 @@ const UI_FR: UIStrings = {
     ctaSecondary: "Demander un devis",
     scrollAria: "Faire défiler vers les chiffres clés",
   },
-  about: { eyebrow: "À propos", title: "Un commerçant engagé, des partenaires fiables", ceoLine: "Ismael Barry — PDG, Groupe Dalmitty & Co" },
+  about: { eyebrow: "À propos", title: "Un commerçant engagé, des partenaires fiables", ceoLine: "Ismael Barry — PDG, Dalmitty Market Solution" },
   products: { eyebrow: "Produits & services", title: "Ce que je propose", subtitle: "De l'importation à la livraison, une offre complète pour les particuliers et les professionnels." },
   why: { eyebrow: "Pourquoi me choisir", title: "Mes engagements" },
   process: { eyebrow: "Process", title: "Comment on travaille ensemble", subtitle: "Un cheminement clair en quatre étapes, du brief à la livraison." },
@@ -216,8 +216,8 @@ const SITE_EN: SiteData = {
     monogram: MONOGRAM,
     role: "Electronics trading",
     tagline: "Import and distribution of electronics, wholesale and retail — delivered across Africa through our Chinese and American partners.",
-    bio: "Groupe Dalmitty & Co, led by Ismael Barry, is a company specialized in electronics trading. From our headquarters in Nampala, Mozambique, we supply individuals, resellers and businesses across Africa. Thanks to our network of verified partners in China and the United States, we guarantee reliable sourcing, fair prices and controlled delivery — from first contact to final receipt.",
-    location: "Headquarters: Mercado central, Nampala, Mozambique — Delivery across Africa",
+    bio: "Dalmitty Market Solution, led by Ismael Barry, is a company specialized in electronics trading. From our headquarters in Conakry, Guinea, we supply individuals, resellers and businesses across Africa. Thanks to our network of verified partners in China and the United States, we guarantee reliable sourcing, fair prices and controlled delivery — from first contact to final receipt.",
+    location: "Headquarters: Conakry (Kenien Centre Laye Kebe) — Delivery across Africa",
     email: EMAIL,
     phone: PHONE,
     available: true,
@@ -249,7 +249,7 @@ const SITE_EN: SiteData = {
     { id: "prix", icon: "BadgePercent", title: "Fair & transparent prices", description: "Prices negotiated as close to the source as possible, with no hidden fees: you know exactly what you pay." },
     { id: "delais", icon: "Timer", title: "Deadlines met", description: "Rigorous tracking of every order, from supplier to delivery, to honor the commitments we announce." },
     { id: "partenaires", icon: "ShieldCheck", title: "Verified Chinese & American partners", description: "A network of serious suppliers in China and the United States, audited regularly, to limit risk." },
-    { id: "afrique", icon: "Truck", title: "Delivery across Africa", description: "From Nampala, we ship throughout Africa via our logistics partners, with full tracking." },
+    { id: "afrique", icon: "Truck", title: "Delivery across Africa", description: "From Conakry, we ship throughout Africa via our logistics partners, with full tracking." },
   ],
   steps: [
     { id: "brief", step: "01", title: "Brief & needs", description: "We discuss your equipment needs, quantities, budget and desired timelines." },
@@ -258,17 +258,17 @@ const SITE_EN: SiteData = {
     { id: "livraison", step: "04", title: "Delivery in Africa & after-sales", description: "Receipt, final delivery across Africa and support for any question or claim." },
   ],
   testimonials: [
-    { id: "t1", quote: "I ordered 50 smartphones for my shop. Delivered in 5 days from Nampala, quality as promised. Truly professional service.", author: "Amina C.", role: "Reseller — Nampala, Mozambique", initials: "AC" },
+    { id: "t1", quote: "I ordered 50 smartphones for my shop. Delivered in 5 days from Conakry, quality as promised. Truly professional service.", author: "Amina C.", role: "Reseller — Conakry, Guinea", initials: "AC" },
     { id: "t2", quote: "Sourcing components through their Chinese partners: unbeatable prices and deadlines met. A reliable partner for my import business.", author: "Yao K.", role: "Importer — Abidjan, Côte d'Ivoire", initials: "YK" },
     { id: "t3", quote: "TVs and media systems for my hotel, shipped from the United States. The CEO personally followed up from start to finish. Ultra-pro.", author: "Chidi O.", role: "Hotel manager — Lagos, Nigeria", initials: "CO" },
   ],
   faq: [
-    { id: "q1", question: "What are the delivery times?", answer: "In-stock item in Nampala: 24 to 72 hours. Item sourced through our Chinese or American partners: 2 to 4 weeks. A precise timeframe is shown on each quote, depending on your destination country in Africa." },
-    { id: "q2", question: "Do you deliver outside Mozambique?", answer: "Yes. We deliver across Africa via our logistics partners. Shipping fees are calculated based on the destination and included in the quote." },
+    { id: "q1", question: "What are the delivery times?", answer: "In-stock item in Conakry: 24 to 72 hours. Item sourced through our Chinese or American partners: 2 to 4 weeks. A precise timeframe is shown on each quote, depending on your destination country in Africa." },
+    { id: "q2", question: "Do you deliver outside Guinea?", answer: "Yes. We deliver across Africa via our logistics partners. Shipping fees are calculated based on the destination and included in the quote." },
     { id: "q3", question: "Do you accept wholesale orders?", answer: "Yes. Wholesale distribution is at the core of our business, with volume-based pricing and a steady supply of electronics." },
     { id: "q4", question: "Which payment methods do you accept?", answer: "Cash, bank transfer, mobile money and Wave. For custom orders, a deposit is required at the time of ordering." },
     { id: "q5", question: "What happens if a product is defective?", answer: "A quality check is performed before shipping. If a defect is found on receipt, an exchange or refund is arranged according to the quote's terms and the product's warranty." },
-    { id: "q6", question: "Can I contact the CEO directly?", answer: "Yes. You can reach Ismael Barry, CEO, directly on WhatsApp at +258 87 567 4644 for any request or order." },
+    { id: "q6", question: "Can I contact the CEO directly?", answer: "Yes. You can reach Ismael Barry, CEO, directly on WhatsApp at +224 622414237 for any request or order." },
   ],
   socials: SOCIALS_EN,
 };
@@ -285,7 +285,7 @@ const UI_EN: UIStrings = {
     ctaSecondary: "Request a quote",
     scrollAria: "Scroll down to the key figures",
   },
-  about: { eyebrow: "About", title: "A committed trader, reliable partners", ceoLine: "Ismael Barry — CEO, Groupe Dalmitty & Co" },
+  about: { eyebrow: "About", title: "A committed trader, reliable partners", ceoLine: "Ismael Barry — CEO, Dalmitty Market Solution" },
   products: { eyebrow: "Products & services", title: "What we offer", subtitle: "From import to delivery, a complete offering for individuals and professionals." },
   why: { eyebrow: "Why choose us", title: "Our commitments" },
   process: { eyebrow: "Process", title: "How we work together", subtitle: "A clear four-step path, from brief to delivery." },
@@ -318,8 +318,8 @@ const SITE_PT: SiteData = {
     monogram: MONOGRAM,
     role: "Comércio de material eletrónico",
     tagline: "Importação e distribuição de material eletrónico, por grosso e a retalho — entregue em toda a África através dos nossos parceiros chineses e americanos.",
-    bio: "O Grupo Dalmitty & Co, liderado por Ismael Barry, é uma empresa especializada no comércio de material eletrónico. A partir da nossa sede em Nampala, Moçambique, abastecemos particulares, revendedores e empresas em toda a África. Graças à nossa rede de parceiros verificados na China e nos Estados Unidos, garantimos sourcing fiável, preços justos e entrega controlada — do primeiro contacto à receção final.",
-    location: "Sede: Mercado central, Nampala, Moçambique — Entrega em toda a África",
+    bio: "A Dalmitty Market Solution, liderada por Ismael Barry, é uma empresa especializada no comércio de material eletrónico. A partir da nossa sede em Conakry, Guiné, abastecemos particulares, revendedores e empresas em toda a África. Graças à nossa rede de parceiros verificados na China e nos Estados Unidos, garantimos sourcing fiável, preços justos e entrega controlada — do primeiro contacto à receção final.",
+    location: "Sede: Conakry (Kenien Centre Laye Kebe) — Entrega em toda a África",
     email: EMAIL,
     phone: PHONE,
     available: true,
@@ -351,7 +351,7 @@ const SITE_PT: SiteData = {
     { id: "prix", icon: "BadgePercent", title: "Preços justos & transparentes", description: "Preços negociados o mais perto da fonte, sem taxas ocultas: sabe exatamente o que paga." },
     { id: "delais", icon: "Timer", title: "Prazos cumpridos", description: "Acompanhamento rigoroso de cada encomenda, do fornecedor à entrega, para honrar os compromissos anunciados." },
     { id: "partenaires", icon: "ShieldCheck", title: "Parceiros chineses & americanos verificados", description: "Uma rede de fornecedores sérios na China e nos Estados Unidos, auditados regularmente, para limitar os riscos." },
-    { id: "afrique", icon: "Truck", title: "Entrega em toda a África", description: "A partir de Nampala, enviamos para toda a África através dos nossos parceiros logísticos, com acompanhamento completo." },
+    { id: "afrique", icon: "Truck", title: "Entrega em toda a África", description: "A partir de Conakry, enviamos para toda a África através dos nossos parceiros logísticos, com acompanhamento completo." },
   ],
   steps: [
     { id: "brief", step: "01", title: "Brief & necessidades", description: "Conversamos sobre as suas necessidades de material, quantidades, orçamento e prazos desejados." },
@@ -360,17 +360,17 @@ const SITE_PT: SiteData = {
     { id: "livraison", step: "04", title: "Entrega em África & pós-venda", description: "Receção, entrega final em toda a África e acompanhamento para qualquer questão ou reclamação." },
   ],
   testimonials: [
-    { id: "t1", quote: "Encomendei 50 smartphones para a minha loja. Entregues em 5 dias desde Nampala, com a qualidade prometida. Serviço verdadeiramente profissional.", author: "Amina C.", role: "Revendedora — Nampala, Moçambique", initials: "AC" },
+    { id: "t1", quote: "Encomendei 50 smartphones para a minha loja. Entregues em 5 dias desde Conakry, com a qualidade prometida. Serviço verdadeiramente profissional.", author: "Amina C.", role: "Revendedora — Conakry, Guiné", initials: "AC" },
     { id: "t2", quote: "Sourcing de componentes através dos parceiros chineses: preços imbatíveis e prazos cumpridos. Um parceiro fiável para a minha atividade de importação.", author: "Yao K.", role: "Importador — Abidjan, Costa do Marfim", initials: "YK" },
     { id: "t3", quote: "TVs e sistemas de multimédia para o meu hotel, enviados dos Estados Unidos. O CEO acompanhou-me pessoalmente do início ao fim. Ultra-profissional.", author: "Chidi O.", role: "Gerente de hotel — Lagos, Nigéria", initials: "CO" },
   ],
   faq: [
-    { id: "q1", question: "Quais são os prazos de entrega?", answer: "Artigo em stock em Nampala: 24 a 72 h. Artigo procurado através dos nossos parceiros chineses ou americanos: 2 a 4 semanas. Um prazo preciso é indicado em cada orçamento, conforme o país de destino em África." },
-    { id: "q2", question: "Fazem entregas fora de Moçambique?", answer: "Sim. Entregamos em toda a África através dos nossos parceiros logísticos. Os custos de transporte são calculados conforme o destino e incluídos no orçamento." },
+    { id: "q1", question: "Quais são os prazos de entrega?", answer: "Artigo em stock em Conakry: 24 a 72 h. Artigo procurado através dos nossos parceiros chineses ou americanos: 2 a 4 semanas. Um prazo preciso é indicado em cada orçamento, conforme o país de destino em África." },
+    { id: "q2", question: "Fazem entregas fora da Guiné?", answer: "Sim. Entregamos em toda a África através dos nossos parceiros logísticos. Os custos de transporte são calculados conforme o destino e incluídos no orçamento." },
     { id: "q3", question: "Aceitam encomendas por grosso?", answer: "Sim. A distribuição por grosso está no centro da nossa atividade, com preços escalonados conforme as quantidades e um abastecimento regular de material eletrónico." },
     { id: "q4", question: "Que formas de pagamento aceitam?", answer: "Numerário, transferência bancária, mobile money e Wave. Para encomendas à medida, é pedido um sinal no momento da encomenda." },
     { id: "q5", question: "O que acontece se um produto tiver defeito?", answer: "Um controlo de qualidade é feito antes do envio. Em caso de defeito detetado na receção, organiza-se uma troca ou reembolso conforme as condições do orçamento e a garantia do produto." },
-    { id: "q6", question: "Posso contactar diretamente o CEO?", answer: "Sim. Pode contactar diretamente Ismael Barry, CEO, no WhatsApp +258 87 567 4644 para qualquer pedido ou encomenda." },
+    { id: "q6", question: "Posso contactar diretamente o CEO?", answer: "Sim. Pode contactar diretamente Ismael Barry, CEO, no WhatsApp +224 622414237 para qualquer pedido ou encomenda." },
   ],
   socials: SOCIALS_PT,
 };
@@ -387,7 +387,7 @@ const UI_PT: UIStrings = {
     ctaSecondary: "Pedir um orçamento",
     scrollAria: "Descer até aos números-chave",
   },
-  about: { eyebrow: "Sobre", title: "Um comerciante empenhado, parceiros fiáveis", ceoLine: "Ismael Barry — CEO, Grupo Dalmitty & Co" },
+  about: { eyebrow: "Sobre", title: "Um comerciante empenhado, parceiros fiáveis", ceoLine: "Ismael Barry — CEO, Dalmitty Market Solution" },
   products: { eyebrow: "Produtos & serviços", title: "O que oferecemos", subtitle: "Da importação à entrega, uma oferta completa para particulares e profissionais." },
   why: { eyebrow: "Porquê escolher-nos", title: "Os nossos compromissos" },
   process: { eyebrow: "Processo", title: "Como trabalhamos juntos", subtitle: "Um percurso claro em quatro etapas, do briefing à entrega." },

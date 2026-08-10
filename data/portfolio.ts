@@ -1,10 +1,10 @@
 /**
- * Source de données unique du site vitrine du Groupe Dalmitty & Co.
+ * Source de données unique du site vitrine de Dalmitty Market Solution.
  *
  * IMPORTANT : ce site est indépendant du projet « Dalmitty néobanque ». Ici,
- * « Dalmitty » désigne le Groupe Dalmitty & Co, entreprise de commerce de
- * matériel électronique dirigée par Ismael Barry (PDG), basée à Nampala
- * (Mozambique) et livrant partout en Afrique via des partenaires chinois et
+ * « Dalmitty » désigne Dalmitty Market Solution, entreprise de commerce de
+ * matériel électronique dirigée par Ismael Barry (PDG), basée à Conakry
+ * (Guinée) et livrant partout en Afrique via des partenaires chinois et
  * américains.
  *
  * Toute modification de contenu se fait ici, sans toucher aux composants.
@@ -29,15 +29,15 @@ import type {
 /* -------------------------------------------------------------------------- */
 
 const profile: Profile = {
-  name: "Groupe Dalmitty & Co",
-  monogram: "GD",
+  name: "Dalmitty Market Solution",
+  monogram: "DM",
   role: "Commerce de matériel électronique",
   tagline:
     "Importation et distribution de matériel électronique, en gros et au détail — livré partout en Afrique via nos partenaires chinois et américains.",
-  bio: "Le Groupe Dalmitty & Co, dirigé par Ismael Barry, est une entreprise spécialisée dans le commerce de matériel électronique. Depuis notre siège de Nampala, au Mozambique, nous approvisionnons particuliers, revendeurs et entreprises partout en Afrique. Grâce à notre réseau de partenaires vérifiés en Chine et aux États-Unis, nous garantissons un sourcing fiable, des prix justes et une livraison maîtrisée — du premier contact à la réception finale.",
-  location: "Siège : Mercado central, Nampala, Mozambique — Livraison partout en Afrique",
+  bio: "Dalmitty Market Solution, dirigée par Ismael Barry, est une entreprise spécialisée dans le commerce de matériel électronique. Depuis notre siège de Conakry, en Guinée, nous approvisionnons particuliers, revendeurs et entreprises partout en Afrique. Grâce à notre réseau de partenaires vérifiés en Chine et aux États-Unis, nous garantissons un sourcing fiable, des prix justes et une livraison maîtrisée — du premier contact à la réception finale.",
+  location: "Siège : Conakry (Kenien Centre Laye Kebe) — Livraison partout en Afrique",
   email: "dalmittyismailabarry556@gmail.com",
-  phone: "+258 84 382 9969",
+  phone: "+224 622414237",
   available: true,
 };
 
@@ -170,7 +170,7 @@ const why: WhyItem[] = [
     icon: "Truck",
     title: "Livraison partout en Afrique",
     description:
-      "Depuis Nampala, nous expédions dans toute l'Afrique via nos partenaires logistiques, avec un suivi complet.",
+      "Depuis Conakry, nous expédions dans toute l'Afrique via nos partenaires logistiques, avec un suivi complet.",
   },
 ];
 
@@ -217,9 +217,9 @@ const testimonials: Testimonial[] = [
   {
     id: "t1",
     quote:
-      "J'ai commandé 50 smartphones pour ma boutique. Livrés en 5 jours depuis Nampala, qualité au rendez-vous. Service vraiment pro.",
+      "J'ai commandé 50 smartphones pour ma boutique. Livrés en 5 jours depuis Conakry, qualité au rendez-vous. Service vraiment pro.",
     author: "Amina C.",
-    role: "Revendeuse — Nampala, Mozambique",
+    role: "Revendeuse — Conakry, Guinée",
     initials: "AC",
   },
   {
@@ -249,11 +249,11 @@ const faq: FaqItem[] = [
     id: "q1",
     question: "Quels sont les délais de livraison ?",
     answer:
-      "Produit en stock à Nampala : 24 à 72 h. Produit sourcé via nos partenaires chinois ou américains : 2 à 4 semaines. Un délai précis est indiqué sur chaque devis, selon votre pays de destination en Afrique.",
+      "Produit en stock à Conakry : 24 à 72 h. Produit sourcé via nos partenaires chinois ou américains : 2 à 4 semaines. Un délai précis est indiqué sur chaque devis, selon votre pays de destination en Afrique.",
   },
   {
     id: "q2",
-    question: "Livrez-vous en dehors du Mozambique ?",
+    question: "Livrez-vous en dehors de la Guinée ?",
     answer:
       "Oui. Nous livrons partout en Afrique via nos partenaires logistiques. Les frais de transport sont calculés selon la destination et inclus dans le devis.",
   },
@@ -279,7 +279,7 @@ const faq: FaqItem[] = [
     id: "q6",
     question: "Puis-je contacter directement le PDG ?",
     answer:
-      "Oui. Vous pouvez joindre directement Ismael Barry, PDG, sur WhatsApp au +258 87 567 4644 pour toute demande ou commande.",
+      "Oui. Vous pouvez joindre directement Ismael Barry, PDG, sur WhatsApp au +224 622414237 pour toute demande ou commande.",
   },
 ];
 
@@ -290,12 +290,12 @@ const faq: FaqItem[] = [
 const socials: SocialLink[] = [
   {
     label: "WhatsApp (Ismael Barry — PDG)",
-    url: "https://wa.me/258843829969",
+    url: "https://wa.me/224622414237",
     type: "whatsapp",
   },
   {
     label: "Facebook",
-    url: "https://www.facebook.com/share/1Q51MR12ni/",
+    url: "https://www.facebook.com/share/19SKGbJJUT/",
     type: "facebook",
   },
   { label: "LinkedIn", url: "https://linkedin.com/in/dalmitty", type: "linkedin" },
