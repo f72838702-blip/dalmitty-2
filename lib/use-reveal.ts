@@ -30,18 +30,43 @@ export function useReveal() {
           }
         }
       },
-      { threshold: 0.1, rootMargin: "0px 0px -40px 0px" },
+      { threshold: 0, rootMargin: "0px 0px 25% 0px" },
     );
 
-    for (const el of els) {
-      const top = el.getBoundingClientRect().top;
-      if (top < window.innerHeight * 0.9) {
-        el.classList.add("is-visible"); // déjà visible au chargement
-      } else {
-        io.observe(el);
+    const revealIfOnScreen = (el: HTMLElement) => {
+      if (!el.classList.contains("is-visible")) {
+        if (el.getBoundingClientRect().top < window.innerHeight * 0.98) {
+          el.classList.add("is-visible"); // déjà visible au chargement
+          io.unobserve(el);
+        } else {
+          io.observe(el);
+        }
       }
+    };
+
+    for (const el of els) {
+      revealIfOnScreen(el);
     }
 
-    return () => io.disconnect();
+    // Filet de sécurité : un scroll rapide (ancre, molette, scroll programmatique)
+    // peut franchir un élément entre deux callbacks de l'observer — on balaye
+    // donc au scroll : tout .reveal déjà monté dans le viewport devient visible.
+    const sweep = () => {
+      for (const el of els) {
+        if (!el.classList.contains("is-visible") && el.getBoundingClientRect().top < window.innerHeight) {
+          el.classList.add("is-visible");
+          io.unobserve(el);
+        }
+      }
+    };
+    window.addEventListener("scroll", sweep, { passive: true });
+    const onResize = () => sweep();
+    window.addEventListener("resize", onResize, { passive: true });
+
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", sweep);
+      window.removeEventListener("resize", onResize);
+    };
   }, []);
 }
