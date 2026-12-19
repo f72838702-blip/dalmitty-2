@@ -58,6 +58,16 @@ const PRODUCT_ICONS: Record<string, LucideIcon> = {
   PackageSearch,
 };
 
+/* Photos produits (Unsplash, auto-hébergées dans /public/img). */
+const PRODUCT_IMAGES: Record<string, string> = {
+  smartphones: "/img/produit-smartphones.jpg",
+  "tv-multimedia": "/img/produit-tv.jpg",
+  informatique: "/img/produit-informatique.jpg",
+  electromenager: "/img/produit-electromenager.jpg",
+  connectique: "/img/produit-connectique.jpg",
+  sourcing: "/img/produit-sourcing.jpg",
+};
+
 const WHY_ICONS: Record<string, LucideIcon> = {
   BadgePercent,
   Timer,
@@ -282,35 +292,49 @@ export function HomeContent() {
                 <article
                   key={product.id}
                   style={{ "--rv-delay": `${i * 70}ms` } as CSSProperties}
-                  className={`reveal glass glass-card flex flex-col p-6 transition-transform duration-200 hover:-translate-y-1.5 ${
+                  className={`reveal glass glass-card group flex flex-col overflow-hidden pb-6 transition-transform duration-200 hover:-translate-y-1.5 ${
                     featured ? "glass-gold hover-gold" : "hover-emerald"
                   }`}
                 >
-                  <div
-                    className={`mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl ${
-                      featured
-                        ? "bg-gradient-to-br from-amber-500/25 to-emerald-500/10 text-amber-600 dark:from-amber-500/20 dark:to-emerald-500/5 dark:text-amber-400"
-                        : "bg-amber-600/10 text-amber-600 dark:bg-amber-500/10 dark:text-amber-500"
-                    }`}
-                  >
-                    <Icon className="h-6 w-6" aria-hidden="true" />
+                  <div className="relative aspect-[16/10] shrink-0 overflow-hidden">
+                    <img
+                      src={PRODUCT_IMAGES[product.id] ?? "/img/produit-sourcing.jpg"}
+                      alt={product.title}
+                      loading="lazy"
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div
+                      className="absolute inset-0 bg-gradient-to-t from-slate-950/50 via-slate-950/10 to-transparent"
+                      aria-hidden="true"
+                    />
+                    <div
+                      className={`absolute bottom-3 left-3 inline-flex h-11 w-11 items-center justify-center rounded-xl shadow-lg backdrop-blur ${
+                        featured
+                          ? "bg-amber-500/95 text-white"
+                          : "bg-white/85 text-amber-700 dark:bg-slate-900/85 dark:text-amber-400"
+                      }`}
+                    >
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </div>
                   </div>
-                  <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
-                    {product.title}
-                  </h3>
-                  <p className="mt-2 flex-1 text-sm text-slate-600 dark:text-slate-400">
-                    {product.description}
-                  </p>
-                  <ul className="mt-4 flex flex-wrap gap-2">
-                    {product.tags.map((tag) => (
-                      <li
-                        key={tag}
-                        className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-400"
-                      >
-                        {tag}
-                      </li>
-                    ))}
-                  </ul>
+                  <div className="px-6">
+                    <h3 className="mt-5 text-lg font-semibold text-slate-900 dark:text-white">
+                      {product.title}
+                    </h3>
+                    <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+                      {product.description}
+                    </p>
+                    <ul className="mt-4 flex flex-wrap gap-2">
+                      {product.tags.map((tag) => (
+                        <li
+                          key={tag}
+                          className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-400"
+                        >
+                          {tag}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </article>
               );
             })}
@@ -368,29 +392,118 @@ export function HomeContent() {
             title={ui.process.title}
             subtitle={ui.process.subtitle}
           />
-          <ol className="relative grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            <div
-              className="absolute left-0 right-0 top-9 hidden h-px bg-gradient-to-r from-amber-600/0 via-amber-600/40 to-amber-600/0 lg:block"
-              aria-hidden="true"
-            />
+          <div className="grid gap-5 sm:gap-6 lg:grid-cols-5">
+            {/* Panneau de suivi en temps réel (démo illustrative) */}
+            <div className="reveal glass glass-card glass-gold group overflow-hidden pb-6 lg:col-span-2">
+              <div className="relative aspect-[16/9]">
+                <img
+                  src="/img/suivi-entrepot.jpg"
+                  alt=""
+                  aria-hidden="true"
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div
+                  className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/20 to-transparent"
+                  aria-hidden="true"
+                />
+                <p className="absolute bottom-3 left-4 flex items-center gap-2 text-sm font-bold text-white">
+                  <span className="relative flex h-2.5 w-2.5">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                    <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
+                  </span>
+                  {ui.process.track.title}
+                </p>
+              </div>
+
+              <div className="px-5">
+                <div className="mt-5 flex items-center justify-between gap-3">
+                  <div>
+                    <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                      {ui.process.track.ref}
+                    </p>
+                    <p className="font-mono text-sm font-bold text-slate-900 dark:text-white">
+                      DM-2026-0147
+                    </p>
+                  </div>
+                  <span className="rounded-full bg-emerald-600/10 px-3 py-1.5 text-center text-xs font-bold text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400">
+                    {ui.process.track.eta} · 72 h
+                  </span>
+                </div>
+
+                <ol className="mt-6 space-y-0 border-l-2 border-slate-200 pl-5 dark:border-slate-700">
+                  {ui.process.track.stages.map((stage, i) => {
+                    const done = i < 2;
+                    const current = i === 2;
+                    return (
+                      <li key={stage} className="relative flex items-center gap-3 py-2">
+                        <span
+                          className={`absolute -left-[31px] inline-flex h-6 w-6 items-center justify-center rounded-full border-2 text-[10px] font-bold ${
+                            done
+                              ? "border-amber-500 bg-amber-500 text-white"
+                              : current
+                                ? "border-emerald-500 bg-emerald-500 text-white"
+                                : "border-slate-300 bg-white text-slate-400 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-500"
+                          }`}
+                          aria-hidden="true"
+                        >
+                          {done ? <Check className="h-3.5 w-3.5" /> : i + 1}
+                        </span>
+                        {current && (
+                          <span
+                            className="absolute -left-[27px] inline-flex h-4 w-4 animate-ping rounded-full bg-emerald-400/60"
+                            aria-hidden="true"
+                          />
+                        )}
+                        <span
+                          className={
+                            done || current
+                              ? "text-sm font-semibold text-slate-900 dark:text-white"
+                              : "text-sm text-slate-500 dark:text-slate-400"
+                          }
+                        >
+                          {stage}
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ol>
+
+                <p className="mt-4 flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                  <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
+                    <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                  </span>
+                  {ui.process.track.updated}
+                </p>
+              </div>
+            </div>
+
+            {/* Étapes — timeline verticale */}
+            <ol className="lg:col-span-3">
               {steps.map((step, i) => (
                 <li
                   key={step.id}
                   style={{ "--rv-delay": `${i * 80}ms` } as CSSProperties}
-                  className="reveal glass glass-card relative p-6"
+                  className={`reveal glass glass-card flex flex-col p-6 transition-transform duration-200 hover:-translate-y-1 sm:flex-row sm:items-start sm:gap-5 ${
+                    i > 0 ? "mt-4 sm:mt-5" : ""
+                  }`}
                 >
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-amber-600 text-sm font-bold text-white shadow-lg shadow-amber-900/20">
-                  {step.step}
-                </span>
-                <h3 className="mt-4 text-base font-semibold text-slate-900 dark:text-white">
-                  {step.title}
-                </h3>
-                <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-                  {step.description}
-                </p>
-              </li>
-            ))}
-          </ol>
+                  <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-500 to-amber-700 text-sm font-bold text-white shadow-lg shadow-amber-900/25">
+                    {step.step}
+                  </span>
+                  <div className="mt-4 sm:mt-0">
+                    <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
+                      {step.title}
+                    </h3>
+                    <p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                      {step.description}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
         </section>
 
         {/* TÉMOIGNAGES */}

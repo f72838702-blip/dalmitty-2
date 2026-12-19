@@ -46,7 +46,18 @@ export interface UIStrings {
   about: { eyebrow: string; title: string; ceoLine: string };
   products: { eyebrow: string; title: string; subtitle: string };
   why: { eyebrow: string; title: string };
-  process: { eyebrow: string; title: string; subtitle: string };
+  process: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    track: {
+      title: string;
+      ref: string;
+      eta: string;
+      updated: string;
+      stages: [string, string, string, string];
+    };
+  };
   testimonials: { eyebrow: string; title: string; ratingAria: string };
   faq: { eyebrow: string; title: string };
   cta: { title: string; text: string; button: string; whatsapp: string };
@@ -186,7 +197,7 @@ const UI_FR: UIStrings = {
   about: { eyebrow: "À propos", title: "Un commerçant engagé, des partenaires fiables", ceoLine: "Ismael Barry — PDG, Dalmitty Market Solution" },
   products: { eyebrow: "Produits & services", title: "Ce que je propose", subtitle: "De l'importation à la livraison, une offre complète pour les particuliers et les professionnels." },
   why: { eyebrow: "Pourquoi me choisir", title: "Mes engagements" },
-  process: { eyebrow: "Process", title: "Comment on travaille ensemble", subtitle: "Un cheminement clair en quatre étapes, du brief à la livraison." },
+  process: { eyebrow: "Process", title: "Comment on travaille ensemble", subtitle: "Un cheminement clair en quatre étapes, du brief à la livraison.", track: { title: "Suivi de commande en temps réel", ref: "Réf. commande", eta: "Livraison estimée", updated: "Dernière mise à jour : il y a 12 minutes", stages: ["Confirmée", "En sourcing", "En transit", "Livraison"] } },
   testimonials: { eyebrow: "Témoignages", title: "Ils me font confiance", ratingAria: "Note 5 sur 5" },
   faq: { eyebrow: "FAQ", title: "Questions fréquentes" },
   cta: { title: "Prêt à passer commande ?", text: "Décrivez votre besoin : je vous remets un devis clair et chiffré sous 24 h.", button: "Demander mon devis", whatsapp: "WhatsApp direct au PDG" },
@@ -288,7 +299,7 @@ const UI_EN: UIStrings = {
   about: { eyebrow: "About", title: "A committed trader, reliable partners", ceoLine: "Ismael Barry — CEO, Dalmitty Market Solution" },
   products: { eyebrow: "Products & services", title: "What we offer", subtitle: "From import to delivery, a complete offering for individuals and professionals." },
   why: { eyebrow: "Why choose us", title: "Our commitments" },
-  process: { eyebrow: "Process", title: "How we work together", subtitle: "A clear four-step path, from brief to delivery." },
+  process: { eyebrow: "Process", title: "How we work together", subtitle: "A clear four-step path, from brief to delivery.", track: { title: "Real-time order tracking", ref: "Order ref.", eta: "Estimated delivery", updated: "Last update: 12 minutes ago", stages: ["Confirmed", "Sourcing", "In transit", "Delivery"] } },
   testimonials: { eyebrow: "Testimonials", title: "They trust us", ratingAria: "Rated 5 out of 5" },
   faq: { eyebrow: "FAQ", title: "Frequently asked questions" },
   cta: { title: "Ready to place an order?", text: "Describe your need: we send you a clear, itemized quote within 24 hours.", button: "Request my quote", whatsapp: "WhatsApp the CEO directly" },
@@ -390,7 +401,7 @@ const UI_PT: UIStrings = {
   about: { eyebrow: "Sobre", title: "Um comerciante empenhado, parceiros fiáveis", ceoLine: "Ismael Barry — CEO, Dalmitty Market Solution" },
   products: { eyebrow: "Produtos & serviços", title: "O que oferecemos", subtitle: "Da importação à entrega, uma oferta completa para particulares e profissionais." },
   why: { eyebrow: "Porquê escolher-nos", title: "Os nossos compromissos" },
-  process: { eyebrow: "Processo", title: "Como trabalhamos juntos", subtitle: "Um percurso claro em quatro etapas, do briefing à entrega." },
+  process: { eyebrow: "Processo", title: "Como trabalhamos juntos", subtitle: "Um percurso claro em quatro etapas, do briefing à entrega.", track: { title: "Acompanhamento da encomenda em tempo real", ref: "Ref. encomenda", eta: "Entrega estimada", updated: "Última atualização: há 12 minutos", stages: ["Confirmado", "Em sourcing", "Em trânsito", "Entrega"] } },
   testimonials: { eyebrow: "Testemunhos", title: "Confiam em nós", ratingAria: "Avaliação 5 de 5" },
   faq: { eyebrow: "FAQ", title: "Perguntas frequentes" },
   cta: { title: "Pronto para fazer a encomenda?", text: "Descreva a sua necessidade: enviamos-lhe um orçamento claro e detalhado em 24 h.", button: "Pedir o meu orçamento", whatsapp: "WhatsApp direto ao CEO" },
