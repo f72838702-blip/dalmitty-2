@@ -41,6 +41,7 @@ export interface UIStrings {
     available: string;
     ctaPrimary: string;
     ctaSecondary: string;
+    facebook: string;
     scrollAria: string;
   };
   about: { eyebrow: string; title: string; ceoLine: string };
@@ -95,21 +96,21 @@ const MONOGRAM = "DM";
 
 const SOCIALS_FR: SocialLink[] = [
   { label: "WhatsApp (Ismael Barry — PDG)", url: "https://wa.me/224622414237", type: "whatsapp" },
-  { label: "Facebook", url: "https://www.facebook.com/share/19SKGbJJUT/", type: "facebook" },
+  { label: "Facebook", url: "https://www.facebook.com/share/1AD8B6QtEp/", type: "facebook" },
   { label: "LinkedIn", url: "https://linkedin.com/in/dalmitty", type: "linkedin" },
   { label: "Instagram", url: "https://instagram.com/dalmitty", type: "website" },
   { label: "Site web", url: "https://groupe-dalmitty.com", type: "website" },
 ];
 const SOCIALS_EN: SocialLink[] = [
   { label: "WhatsApp (Ismael Barry — CEO)", url: "https://wa.me/224622414237", type: "whatsapp" },
-  { label: "Facebook", url: "https://www.facebook.com/share/19SKGbJJUT/", type: "facebook" },
+  { label: "Facebook", url: "https://www.facebook.com/share/1AD8B6QtEp/", type: "facebook" },
   { label: "LinkedIn", url: "https://linkedin.com/in/dalmitty", type: "linkedin" },
   { label: "Instagram", url: "https://instagram.com/dalmitty", type: "website" },
   { label: "Website", url: "https://groupe-dalmitty.com", type: "website" },
 ];
 const SOCIALS_PT: SocialLink[] = [
   { label: "WhatsApp (Ismael Barry — CEO)", url: "https://wa.me/224622414237", type: "whatsapp" },
-  { label: "Facebook", url: "https://www.facebook.com/share/19SKGbJJUT/", type: "facebook" },
+  { label: "Facebook", url: "https://www.facebook.com/share/1AD8B6QtEp/", type: "facebook" },
   { label: "LinkedIn", url: "https://linkedin.com/in/dalmitty", type: "linkedin" },
   { label: "Instagram", url: "https://instagram.com/dalmitty", type: "website" },
   { label: "Website", url: "https://groupe-dalmitty.com", type: "website" },
@@ -191,7 +192,7 @@ const UI_FR: UIStrings = {
   hero: {
     available: "Disponible pour de nouvelles commandes",
     ctaPrimary: "Découvrir mes produits",
-    ctaSecondary: "Demander un devis",
+    ctaSecondary: "Demander un devis", facebook: "Suivez-nous sur Facebook",
     scrollAria: "Faire défiler vers les chiffres clés",
   },
   about: { eyebrow: "À propos", title: "Un commerçant engagé, des partenaires fiables", ceoLine: "Ismael Barry — PDG, Dalmitty Market Solution" },
@@ -293,7 +294,7 @@ const UI_EN: UIStrings = {
   hero: {
     available: "Available for new orders",
     ctaPrimary: "Explore our products",
-    ctaSecondary: "Request a quote",
+    ctaSecondary: "Request a quote", facebook: "Follow us on Facebook",
     scrollAria: "Scroll down to the key figures",
   },
   about: { eyebrow: "About", title: "A committed trader, reliable partners", ceoLine: "Ismael Barry — CEO, Dalmitty Market Solution" },
@@ -395,7 +396,7 @@ const UI_PT: UIStrings = {
   hero: {
     available: "Disponível para novas encomendas",
     ctaPrimary: "Descobrir os nossos produtos",
-    ctaSecondary: "Pedir um orçamento",
+    ctaSecondary: "Pedir um orçamento", facebook: "Siga-nos no Facebook",
     scrollAria: "Descer até aos números-chave",
   },
   about: { eyebrow: "Sobre", title: "Um comerciante empenhado, parceiros fiáveis", ceoLine: "Ismael Barry — CEO, Dalmitty Market Solution" },
