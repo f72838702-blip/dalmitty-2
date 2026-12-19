@@ -254,6 +254,120 @@
   }
 }
 
+@layer components {
+  /* ------------------------------------------------------------------ */
+  /*  Apparition au scroll (IntersectionObserver, pilée par le hook     */
+  /*  useReveal : la classe .rv est posée sur <html> par le hook, de    */
+  /*  sorte que sans JS le contenu reste visible).                       */
+  /* ------------------------------------------------------------------ */
+
+  .rv .reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition:
+      opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--rv-delay, 0ms);
+    will-change: opacity, transform;
+  }
+
+  .rv .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  Sheen : balayage lumineux au survol (boutons pleins uniquement).  */
+  /* ------------------------------------------------------------------ */
+
+  .btn-sheen {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .btn-sheen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      transparent 42%,
+      rgb(255 255 255 / 0.45) 50%,
+      transparent 58%
+    );
+    transform: translateX(-130%);
+    transition: transform 0.7s ease;
+    pointer-events: none;
+  }
+
+  .btn-sheen:hover::before {
+    transform: translateX(130%);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  Halos de survol cartés (or / émeraude — palette commerce).         */
+  /* ------------------------------------------------------------------ */
+
+  .glass-card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+
+  .hover-gold:hover {
+    border-color: rgb(245 158 11 / 0.65);
+    box-shadow:
+      0 1px 0 0 rgb(255 255 255 / 0.6) inset,
+      0 0 0 1px rgb(245 158 11 / 0.25),
+      0 22px 55px -20px rgb(180 83 9 / 0.45);
+  }
+
+  .hover-emerald:hover {
+    border-color: rgb(16 185 129 / 0.55);
+    box-shadow:
+      0 1px 0 0 rgb(255 255 255 / 0.6) inset,
+      0 0 0 1px rgb(16 185 129 / 0.22),
+      0 22px 55px -20px rgb(4 120 87 / 0.4);
+  }
+
+  .dark .hover-gold:hover {
+    box-shadow:
+      0 1px 0 0 rgb(255 255 255 / 0.08) inset,
+      0 0 0 1px rgb(245 158 11 / 0.3),
+      0 22px 55px -20px rgb(245 158 11 / 0.35);
+  }
+
+  .dark .hover-emerald:hover {
+    box-shadow:
+      0 1px 0 0 rgb(255 255 255 / 0.08) inset,
+      0 0 0 1px rgb(16 185 129 / 0.28),
+      0 22px 55px -20px rgb(16 185 129 / 0.3);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  Lueur ambiante : halo radial décoratif derrière une section.       */
+  /* ------------------------------------------------------------------ */
+
+  .ambient {
+    position: relative;
+  }
+
+  .ambient::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: min(900px, 90vw);
+    height: 55%;
+    transform: translateX(-50%);
+    background: var(--ambient-glow, radial-gradient(closest-side, rgb(245 158 11 / 0.08), transparent));
+    pointer-events: none;
+  }
+
+  .dark .ambient::before {
+    background: var(--ambient-glow-dark, var(--ambient-glow, radial-gradient(closest-side, rgb(245 158 11 / 0.1), transparent)));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -265,5 +379,11 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .rv .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }

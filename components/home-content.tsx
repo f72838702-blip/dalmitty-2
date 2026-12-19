@@ -6,6 +6,7 @@
  * `app/page.tsx` (serveur, français canonique).
  */
 
+import type { CSSProperties } from "react";
 import {
   ArrowDown,
   ArrowRight,
@@ -34,6 +35,7 @@ import {
 } from "lucide-react";
 
 import { useLocale } from "@/lib/i18n";
+import { useReveal } from "@/lib/use-reveal";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { Contact } from "@/components/contact";
@@ -82,7 +84,7 @@ function SectionHeading({
   id?: string;
 }) {
   return (
-    <div className="mx-auto mb-12 max-w-2xl text-center">
+    <div className="reveal mx-auto mb-12 max-w-2xl text-center">
       <p className="mb-3 inline-flex items-center gap-1.5 text-sm font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-500">
         <Sparkles className="h-4 w-4" aria-hidden="true" />
         {eyebrow}
@@ -112,6 +114,9 @@ export function HomeContent() {
     icon: TRUST_ICONS[i] ?? Star,
     label: t.label,
   }));
+
+  // Apparition en douceur des sections/cartes au scroll (stagger par --rv-delay).
+  useReveal();
 
   return (
     <>
@@ -175,7 +180,7 @@ export function HomeContent() {
               <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
                 <a
                   href="#produits"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-amber-600 px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-amber-900/30 transition-all hover:bg-amber-500 hover:shadow-amber-700/40 focus:outline-none focus:ring-2 focus:ring-amber-500/50"
+                  className="btn-sheen inline-flex items-center justify-center gap-2 rounded-full bg-amber-600 px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-amber-900/30 transition-all hover:bg-amber-500 hover:shadow-amber-700/40 focus:outline-none focus:ring-2 focus:ring-amber-500/50"
                 >
                   {ui.hero.ctaPrimary}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -222,7 +227,11 @@ export function HomeContent() {
           <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
             <dl className="grid grid-cols-2 gap-4 sm:gap-6 sm:grid-cols-4">
               {stats.map((stat) => (
-                <div key={stat.id} className="text-center">
+                <div
+                  key={stat.id}
+                  style={{ "--rv-delay": `${stats.indexOf(stat) * 90}ms` } as CSSProperties}
+                  className="reveal text-center"
+                >
                   <dt className="sr-only">{stat.label}</dt>
                   <dd>
                     <StatCounter
@@ -242,7 +251,7 @@ export function HomeContent() {
         {/* À PROPOS */}
         <section className="mx-auto max-w-3xl scroll-mt-24 px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
           <SectionHeading eyebrow={ui.about.eyebrow} title={ui.about.title} />
-          <div className="glass glass-card glass-gold p-6 text-base leading-relaxed text-slate-700 dark:text-slate-300 sm:p-8">
+          <div className="reveal glass glass-card glass-gold p-6 text-base leading-relaxed text-slate-700 dark:text-slate-300 sm:p-8">
             <p>{profile.bio}</p>
             <p className="mt-5 flex items-center gap-2 text-sm font-semibold text-amber-700 dark:text-amber-400">
               <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-amber-600 text-xs font-bold text-white">
@@ -257,7 +266,7 @@ export function HomeContent() {
         <section
           id="produits"
           aria-labelledby="produits-title"
-          className="mx-auto max-w-6xl scroll-mt-24 px-4 py-14 sm:px-6 sm:py-20 lg:px-8"
+          className="ambient mx-auto max-w-6xl scroll-mt-24 px-4 py-14 sm:px-6 sm:py-20 lg:px-8"
         >
           <SectionHeading
             id="produits-title"
@@ -265,18 +274,25 @@ export function HomeContent() {
             title={ui.products.title}
             subtitle={ui.products.subtitle}
           />
-          <div className="grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="relative grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {products.map((product, i) => {
               const Icon = PRODUCT_ICONS[product.icon] ?? Package;
               const featured = i === 0;
               return (
                 <article
                   key={product.id}
-                  className={`glass glass-card flex flex-col p-6 transition-transform duration-200 hover:-translate-y-1.5 ${
-                    featured ? "glass-gold" : ""
+                  style={{ "--rv-delay": `${i * 70}ms` } as CSSProperties}
+                  className={`reveal glass glass-card flex flex-col p-6 transition-transform duration-200 hover:-translate-y-1.5 ${
+                    featured ? "glass-gold hover-gold" : "hover-emerald"
                   }`}
                 >
-                  <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-amber-600/10 text-amber-600 dark:bg-amber-500/10 dark:text-amber-500">
+                  <div
+                    className={`mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl ${
+                      featured
+                        ? "bg-gradient-to-br from-amber-500/25 to-emerald-500/10 text-amber-600 dark:from-amber-500/20 dark:to-emerald-500/5 dark:text-amber-400"
+                        : "bg-amber-600/10 text-amber-600 dark:bg-amber-500/10 dark:text-amber-500"
+                    }`}
+                  >
                     <Icon className="h-6 w-6" aria-hidden="true" />
                   </div>
                   <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
@@ -320,7 +336,10 @@ export function HomeContent() {
               {why.map((item) => {
                 const Icon = WHY_ICONS[item.icon] ?? Check;
                 return (
-                  <article key={item.id} className="glass glass-card p-6">
+                  <article
+                    key={item.id}
+                    className="reveal glass glass-card hover-emerald p-6"
+                  >
                     <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-600/10 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400">
                       <Icon className="h-6 w-6" aria-hidden="true" />
                     </div>
@@ -354,8 +373,12 @@ export function HomeContent() {
               className="absolute left-0 right-0 top-9 hidden h-px bg-gradient-to-r from-amber-600/0 via-amber-600/40 to-amber-600/0 lg:block"
               aria-hidden="true"
             />
-            {steps.map((step) => (
-              <li key={step.id} className="glass glass-card relative p-6">
+              {steps.map((step, i) => (
+                <li
+                  key={step.id}
+                  style={{ "--rv-delay": `${i * 80}ms` } as CSSProperties}
+                  className="reveal glass glass-card relative p-6"
+                >
                 <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-amber-600 text-sm font-bold text-white shadow-lg shadow-amber-900/20">
                   {step.step}
                 </span>
@@ -383,10 +406,11 @@ export function HomeContent() {
               title={ui.testimonials.title}
             />
             <div className="grid gap-4 sm:gap-6 sm:grid-cols-2 md:grid-cols-3">
-              {testimonials.map((t) => (
+              {testimonials.map((t, i) => (
                 <figure
                   key={t.id}
-                  className="glass glass-card flex h-full flex-col p-6"
+                  style={{ "--rv-delay": `${(i % 3) * 90}ms` } as CSSProperties}
+                  className="reveal glass glass-card flex h-full flex-col p-6"
                 >
                   <Quote
                     className="h-8 w-8 text-amber-600 dark:text-amber-500"
@@ -469,7 +493,7 @@ export function HomeContent() {
               <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
                 <a
                   href="#contact"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3 text-sm font-semibold text-amber-700 shadow-lg transition-colors hover:bg-amber-50 focus:outline-none focus:ring-2 focus:ring-white/60"
+                  className="btn-sheen inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3 text-sm font-semibold text-amber-700 shadow-lg transition-colors hover:bg-amber-50 focus:outline-none focus:ring-2 focus:ring-white/60"
                 >
                   {ui.cta.button}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />

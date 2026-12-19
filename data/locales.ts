@@ -78,7 +78,7 @@ export interface UIStrings {
 /* -------------------------------------------------------------------------- */
 
 const PHONE = "+224 622414237";
-const EMAIL = "dalmittyismailabarry556@gmail.com";
+const EMAIL = "barrytransferts@gmail.com";
 const NAME = "Dalmitty Market Solution";
 const MONOGRAM = "DM";
 
