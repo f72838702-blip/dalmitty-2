@@ -30,12 +30,12 @@ export function Header() {
           className="flex items-center gap-2 text-base font-bold tracking-tight text-slate-900 dark:text-white"
         >
           <LiquidLogo size={26} />
-          <span className="hidden sm:inline">{profile.name}</span>
+          <span className="hidden lg:inline">{profile.name}</span>
         </a>
 
         {/* Navigation desktop */}
         <nav aria-label="Navigation" className="hidden md:block">
-          <ul className="flex items-center gap-7">
+          <ul className="flex items-center gap-4 lg:gap-7">
             {nav.map((item) => (
               <li key={item.href}>
                 <a
