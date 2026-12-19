@@ -6,7 +6,7 @@ import { Menu, X } from "lucide-react";
 import { useLocale } from "@/lib/i18n";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { LanguageSwitcher } from "@/components/language-switcher";
-import { LiquidLogo } from "@/components/liquid-logo";
+import { LogoDalmitty } from "@/components/logo-dalmitty";
 
 /**
  * En-tête sticky avec :
@@ -16,7 +16,7 @@ import { LiquidLogo } from "@/components/liquid-logo";
  */
 export function Header() {
   const { site, ui } = useLocale();
-  const { profile, nav } = site;
+  const { nav } = site;
   const [open, setOpen] = React.useState(false);
 
   // Ferme le menu mobile lors d'un changement de route par ancre.
@@ -29,8 +29,7 @@ export function Header() {
           href="#apropos"
           className="flex items-center gap-2 text-base font-bold tracking-tight text-slate-900 dark:text-white"
         >
-          <LiquidLogo size={26} />
-          <span className="hidden lg:inline">{profile.name}</span>
+          <LogoDalmitty className="h-9 w-auto shrink-0" />
         </a>
 
         {/* Navigation desktop */}

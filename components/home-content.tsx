@@ -54,7 +54,7 @@ import { Footer } from "@/components/footer";
 import { Contact } from "@/components/contact";
 import { HeroGradient } from "@/components/hero-gradient";
 import { Showcase } from "@/components/showcase-3d";
-import { LiquidLogo } from "@/components/liquid-logo";
+import { LogoDalmitty } from "@/components/logo-dalmitty";
 import { StatCounter } from "@/components/stat-counter";
 
 /* -------------------------------------------------------------------------- */
@@ -164,7 +164,7 @@ export function HomeContent() {
               )}
 
               <div className="mb-6 flex justify-center">
-                <LiquidLogo as="span" size={104} />
+                <LogoDalmitty className="h-28 w-auto drop-shadow-lg sm:h-36" />
               </div>
 
               <h1 className="text-gradient-gold text-5xl font-bold tracking-tight drop-shadow-sm sm:text-6xl lg:text-7xl">
@@ -284,6 +284,12 @@ export function HomeContent() {
         <section className="mx-auto max-w-3xl scroll-mt-24 px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
           <SectionHeading eyebrow={ui.about.eyebrow} title={ui.about.title} />
           <div className="reveal glass glass-card glass-gold p-6 text-base leading-relaxed text-slate-700 dark:text-slate-300 sm:p-8">
+            <img
+              src="/img/logo-enseigne.jpg"
+              alt="Enseigne 3D DAL-MITTY Market Solution"
+              loading="lazy"
+              className="mb-5 w-full rounded-2xl object-cover shadow-lg"
+            />
             <p>{profile.bio}</p>
             <p className="mt-5 flex items-center gap-2 text-sm font-semibold text-amber-700 dark:text-amber-400">
               <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-amber-600 text-xs font-bold text-white">
